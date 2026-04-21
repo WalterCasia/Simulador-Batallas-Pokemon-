@@ -1,14 +1,15 @@
 import random
 from pokedex import CATALOGO_POKEMON
+import pokedex
 
 class Pokemon:
-    def __init__(self, nombre, hp_maximo, energia_maxima, tipo):
+    def __init__(self, nombre, hp_maximo, energia_maxima):
         self.nombre = nombre
         self.__hp_actual = hp_maximo
         self.__hp_maximo = hp_maximo
         self.__energia_actual = energia_maxima
         self.__energia_maxima = energia_maxima
-        self.tipo = tipo
+        self.paralizado = False
 
 
     @property
@@ -27,9 +28,39 @@ class Pokemon:
     def energia_maxima(self):
         return self.__energia_maxima
     
-    @hp_maximo.setter
-    def hp_maximo(self, valor):
-        hp_maximo = valor
+    @hp_actual.setter
+    def hp_actual (valor):
+        if valor < 0:
+            Pokemon.__hp_actual = 0
+        elif valor > Pokemon.hp_maximo:
+            Pokemon.__actual = Pokemon.hp_maximo
+        else:
+            Pokemon.__energia_acual = 0
+
+    @energia_actual.setter
+    def energia_actual (valor):
+        if valor < 0:
+            Pokemon.__energia_maxima = 0
+        elif valor > Pokemon.__energia_maxima:
+            Pokemon.__energia_acual = Pokemon.__energia_maxima
+        else:
+            Pokemon.__energia_acual = 0
+################
+    def pokemon_activo():
+        return hp_actual > 0
+
+    def pokemon_defensa():
+        costo_defensa = 5
+        if energia_actual >= costo_defensa:
+            energia_actual -= costo_defensa
+            self.en_defensa = True
+            print(f"{nombre} se pone en posicion defensiva")
+        else:
+            print("No tienes sufieicente EP para defender")
+    def descansar():
+        restauracion  = 20
+        energia_actual += restauracion
+        print(f"{nombre} descansa y recupera {restauracion}")
 
 
 #########################################################
