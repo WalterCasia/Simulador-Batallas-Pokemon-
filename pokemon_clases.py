@@ -1,17 +1,18 @@
-from main import Pokemon
+from base import Pokemon
 import random
 
 class PokemonAgua(Pokemon):
-    def ataque(oponente):
+
+    def atacar(self, oponente):
         costo_ataque = 15
         dano_base = 15
 
-        if energia_actual < costo_ataque:
+        if self.energia_actual < costo_ataque:
             print("No tienes suficiente EP")
             return
         
-        else energia_actual -= costo_ataque:
-            print(f"{nombre} usa un ataque de Agua!")
+        self.energia_actual -= costo_ataque
+        print(f"{self.nombre} usa un ataque de Agua!")
 
         if isinstance(oponente, PokemonFuego):
              dano = dano_base * 2
@@ -29,17 +30,17 @@ class PokemonAgua(Pokemon):
 
 
 class PokemonFuego(Pokemon):
-    def atacar(oponente):
+
+    def atacar(self, oponente):
         costo_ataque = 15
         dano_base = 15
 
-        if energia_actual < costo_ataque:
+        if self.energia_actual < costo_ataque:
             print ("No tiene suficiente EP")
             return
         
-        else:
-            energia_actual -= costo_ataque
-            print(f"{nombre} usa un ataque de fuego!")
+        energia_actual -= costo_ataque
+        print(f"{self.nombre} usa un ataque de fuego!")
 
         if isinstance (oponente, PokemonPlanta):
             dano = dano_base * 2
@@ -51,22 +52,24 @@ class PokemonFuego(Pokemon):
         if oponente.en_defensa == True:
             dano = dano / 2
             oponente.en_defensa = False
+            print("Defensa de oponente activa se reduce el dano a la mitad")
         
         oponente.hp_actual -= dano
         print(f"Oponente recibe {dano} puntos de dano")
 
 class PokemonPlanta(Pokemon):
-    def atacar(oponente):
+
+    def atacar(self, oponente):
         costo_ataque = 15
         dano_base = 15
 
-        if energia_actual < costo_ataque:
+        if self.energia_actual < costo_ataque:
             print ("No tiene suficiente EP")
             return
         
         else:
-            energia_actual -= costo_ataque
-            print(f"{nombre} usa un ataque de fuego!")
+            self.energia_actual -= costo_ataque
+            print(f"{self.nombre} usa un ataque de planta!")
 
         if isinstance (oponente, PokemonAgua):
             dano = dano_base * 2
@@ -83,22 +86,25 @@ class PokemonPlanta(Pokemon):
         print(f"Oponente recibe {dano} puntos de dano")
 
 class PokemonElectrico(Pokemon):
-    def atacar(oponente):
+
+    def atacar(self, oponente):
         costo_ataque = 15
         dano_base = 15
         probabilidad_paralisis = 0.20
 
-        if energia_actual < costo_ataque:
+        if self.energia_actual < costo_ataque:
+            print("No tienes suficiente EP para atacar")
             return
         
-        energia_actual -= costo_ataque
-        print(f"{nombre} usa un ataque electrico!")
+        self.energia_actual -= costo_ataque
+        print(f"{self.nombre} usa un ataque electrico!")
 
         dano = dano_base * 1
 
-        if oponente.en_defensa is True:
+        if oponente.en_defensa == True:
             dano = dano / 2
             oponente.en_defensa = False
+            print("El oponente estaba defendiendo, se reduce el dano a la mitad")
 
         oponente.hp_actual -= dano
 

@@ -1,104 +1,42 @@
 import random
 import pokedex
-import pokemon_clases
-
-class Pokemon:
-    def __init__(self, nombre, hp_maximo, energia_maxima):
-        self.nombre = nombre
-        self.__hp_actual = hp_maximo
-        self.__hp_maximo = hp_maximo
-        self.__energia_actual = energia_maxima
-        self.__energia_maxima = energia_maxima
-        self.paralizado = False
-
-
-    @property
-    def hp_maximo(self):
-        return self.__hp_maximo
-    
-    @property
-    def hp_actual(self):
-        return self.__hp_actual
-    
-    @property
-    def energia_actual(self):
-        return self.__energia_actual
-    
-    @property
-    def energia_maxima(self):
-        return self.__energia_maxima
-    
-    @hp_actual.setter
-    def hp_actual (valor):
-        if valor < 0:
-            Pokemon.__hp_actual = 0
-        elif valor > Pokemon.hp_maximo:
-            Pokemon.__actual = Pokemon.hp_maximo
-        else:
-            Pokemon.__energia_acual = 0
-
-    @energia_actual.setter
-    def energia_actual (valor):
-        if valor < 0:
-            Pokemon.__energia_maxima = 0
-        elif valor > Pokemon.__energia_maxima:
-            Pokemon.__energia_acual = Pokemon.__energia_maxima
-        else:
-            Pokemon.__energia_acual = 0
-################
-    def pokemon_activo():
-        return hp_actual > 0
-
-    def pokemon_defensa():
-        costo_defensa = 5
-        if energia_actual >= costo_defensa:
-            energia_actual -= costo_defensa
-            self.en_defensa = True
-            print(f"{nombre} se pone en posicion defensiva")
-        else:
-            print("No tienes sufieicente EP para defender")
-    def descansar():
-        restauracion  = 20
-        energia_actual += restauracion
-        print(f"{nombre} descansa y recupera {restauracion}")
-
+from pokemon_clases import PokemonPlanta, PokemonFuego, PokemonAgua, PokemonElectrico
+from base import Pokemon
 
 #########################################################
 def crear_pokemon(numero_pokemon):
-    datos = pokedex[numero_pokemon]
+    datos = pokedex.CATALOGO_POKEMON[numero_pokemon]
     tipo = datos["tipo"]
 
     if tipo == "Fuego":
-        return pokemon_clases.PokemonFuego(datos["nombre"], datos["hp"], datos["ep"])
+        return PokemonFuego(datos["nombre"], datos["hp_maximo"], datos["energia_maxima"])
     elif tipo == "Agua":
-        return pokemon_clases.PokemonAgua(datos["nombre"], datos["hp"], datos["ep"])
+        return PokemonAgua(datos["nombre"], datos["hp_maximo"], datos["energia_maxima"])
     elif tipo == "Planta":
-        return pokemon_clases.PokemonPlanta(datos["nombre"], datos["hp"], datos["ep"])
+        return PokemonPlanta(datos["nombre"], datos["hp_maximo"], datos["energia_maxima"])
     elif tipo == "Electrico":
-        return pokemon_clases.PokemonElectrico(datos["nombre"], datos["hp"], datos["ep"])
+        return PokemonElectrico(datos["nombre"], datos["hp_maximo"], datos["energia_maxima"])
 
-def mostrar_catalogo():
-    pokedex.mostrar_catalogo_disponible()
+    
 
 def elegir_pokemon(jugador):
-    mostrar_catalogo()
+    
     while True:
-        try:
-            opcion = int(input("Ingrese el pokemon que desea elegir:"))
-            if not opcion in pokedex:
-                print("Numero invalido intente de nuevo")
-                continue
+        if jugador == "Jugador 1" or jugador == "Jugador 2":
+            opcion = input(f"{jugador} Ingrese el pokemon que desea elegir: ")
             return crear_pokemon(opcion)
-        except:
-            print ("Entrada invalida ingrese un numero.")
+        elif jugador == "bot":
+            numero_random = random.randint(1, len(pokedex.CATALOGO_POKEMON))
+            return crear_pokemon(str(numero_random))
 
-def accion_pokemon(pokemon):
+
+def pedir_accion(pokemon):
     print(f"TURNO DE {pokemon.nombre}")
-    print(f"[HP {hp_actual}/{hp_maxima}] | [EP: {energia_actual}/{energia_maxima}]")
-    print("1. Atacar (Costo: 15 EP)\n 2. Defender (coato: 5 EP)\n 3. Decansar (Restaurar: 20 EP)")
+    print(f"[HP {pokemon.hp_actual}/{pokemon.hp_maximo}] | [EP: {pokemon.energia_actual}/{pokemon.energia_maxima}]")
+    print("1. Atacar (Costo: 15 EP)\n2. Defender (coato: 5 EP)\n3. Decansar (Restaurar: 20 EP)")
     while True:
         try:
-            opcion = int(input("> Opcion"))
+            opcion = int(input("> Opcion: "))
             if opcion in (1, 2, 3):
                 return opcion
             else:
@@ -108,10 +46,12 @@ def accion_pokemon(pokemon):
 
 def accion_bot(pokemon):
     opcion = random.randint(1, 3)
-    print(f"Tu adversario ha elegido: {opcion}")
+    print(f"\nTURNO DE {pokemon.nombre} (Computadora)")
+    print(f"[HP: {pokemon.hp_actual}/{pokemon.hp_maximo}] | [EP: {pokemon.energia_actual}/{pokemon.energia_maxima}]")
+    print(f"La computadora elige: {opcion}")
     return opcion
 
-def pelea(accion, atacante, defendo):
+def ejecutar_accion(accion, atacante, defensor):
     if accion == 1:
         atacante.atacar(defensor)
     elif accion == 2:
@@ -127,16 +67,18 @@ def turno(pokemon, bot, oponente):
     if bot:
         accion = accion_bot(pokemon)
     else:
-        accion = accion_pokemon(pokemon)
+        accion = pedir_accion(pokemon)
     
-    #******
+    ejecutar_accion(accion,pokemon, oponente)
 
 def batalla(pokemon1, pokemon2, modo):
     print("!COMIENZA LA BATALLA!")
     print(f"{pokemon1.nombre} vs {pokemon2.nombre}")
-    while pokemon1.pokemon_activo() and pokemon2.pokemon_activo():
+
+    while pokemon1.esta_vivo() and pokemon2.esta_vivo():
+
         turno(pokemon1, bot=False, oponente=pokemon2)
-        if not pokemon2.pokemon_activo():
+        if not pokemon2.esta_vivo():
             break
 
         if modo == "PvE":
@@ -144,42 +86,42 @@ def batalla(pokemon1, pokemon2, modo):
         else:
             turno(pokemon2, bot=False, oponente=pokemon1)
 
-        if not pokemon1.pokemon_activo():
+        if not pokemon1.esta_vivo():
             break
-    if pokemon1.pokemon_activo():
+
+    if pokemon1.esta_vivo():
         print(f"{pokemon1.nombre} gana la batalla")
     else:
         print(f"{pokemon2.nombre} gana la batalla")
 
 ##############################################################
-def ejecutar():
+print("=" * 40)
+print("SIMULADOR DE BATALLAS POKEMON (POO)")
+print("=" * 40)
+print("\nSeleccione el Modo de Juego: ")
+print("1. Jugador vs Jugador")
+print("2. Jugador vz Computadora")
 
-    print("Seleccione el Modo de Juego: ")
-    print("1. Jugador vs Jugador")
-    print("2. Jugador vz Computadora")
+while True:
+    try:
+        opcion_modo_juego = int(input("> Opcion: "))
+    except:
+        print("Ingrese una opcion valida")
 
-    while True:
-        try:
-            opcion_modo_juego = int(input("> Opcion: "))
-            if opcion_modo_juego in [1, 2]:
-                break
-            print("opcion invalida")
-        except:
-                print("Ingrese una opcion valida")
+    pokedex.mostrar_catalogo_disponible()
+    pokemon1 = elegir_pokemon("Jugador 1")
+    print(f"Has seleccionado a {pokemon1.nombre}\n")
 
-        pokemon1 = elegir_pokemon("Jugador 1")
-        print(f"Has seleccionado a {pokemon1.nombre}")
-
-        if opcion_modo_juego == 2:
-            print("Bot eligiendo contrincante.")
-            numero_random = random.randint(1, len(pokedex))
-            pokemon2 = elegir_pokemon(numero_random)
-            print(f"El bot eligio a {pokemon2.nombre}")
-            batalla(pokemon1, pokemon2, modo="PvE")
-        else:
-            pokemon2 = elegir_pokemon("Jugador 2")
-            print(f"{pokemon2.nombre} listo!")
-            batalla(pokemon1, pokemon2, modo="PvP")
+    if opcion_modo_juego == 2:
+        print("Bot eligiendo contrincante.")
+        #numero_random = random.randint(1, len(pokedex.CATALOGO_POKEMON))
+        pokemon2 = elegir_pokemon("bot")
+        print(f"El bot eligio a {pokemon2.nombre}\n")
+        batalla(pokemon1, pokemon2, modo="PvE")
+    else:
+        pokemon2 = elegir_pokemon("Jugador 2")
+        print(f"{pokemon2.nombre} listo!")
+        batalla(pokemon1, pokemon2, modo="PvP")
                 
             
                 
