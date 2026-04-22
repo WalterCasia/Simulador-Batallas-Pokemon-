@@ -33,7 +33,7 @@ class Pokemon:
         elif valor > self.hp_maximo:
             self.__hp_actual = self.hp_maximo
         else:
-            self.__hp_actual = 0
+            self.__hp_actual = valor
 
     @energia_actual.setter
     def energia_actual (self, valor):
@@ -42,7 +42,7 @@ class Pokemon:
         elif valor > self.__energia_maxima:
             self.__energia_actual = self.__energia_maxima
         else:
-            self.__energia_actual = 0
+            self.__energia_actual = valor
 
     def esta_vivo(self):
         return self.__hp_actual > 0

@@ -39,7 +39,7 @@ class PokemonFuego(Pokemon):
             print ("No tiene suficiente EP")
             return
         
-        energia_actual -= costo_ataque
+        self.energia_actual -= costo_ataque
         print(f"{self.nombre} usa un ataque de fuego!")
 
         if isinstance (oponente, PokemonPlanta):
