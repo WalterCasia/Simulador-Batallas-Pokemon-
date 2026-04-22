@@ -1,6 +1,6 @@
 
 
-class Pokemon:
+class Pokemon: #CLASE ABSTRACTA QUE FUNCIONA PARA MOLDE DE LOS TIPOS DE POKEMOSNES
     def __init__(self, nombre, hp_maximo, energia_maxima):
         self.nombre = nombre
         self.__hp_actual = hp_maximo
@@ -44,10 +44,10 @@ class Pokemon:
         else:
             self.__energia_actual = valor
 
-    def esta_vivo(self):
+    def esta_vivo(self): #INDICA SI POKEMON AUN CUENTA CON VIDA MAYOR A 0
         return self.__hp_actual > 0
 
-    def defender(self):
+    def defender(self): #CALCULA EL COSTO DE DEFENSA Y LO ACTIVA 
         costo_defensa = 5
         if self.energia_actual >= costo_defensa:
             self.energia_actual -= costo_defensa
@@ -56,10 +56,10 @@ class Pokemon:
         else:
             print("No tienes suficiencente EP para defender")
 
-    def descansar(self):
+    def descansar(self): #CALCULA EL COSTO DE DESCANSO Y LO ACTIVA
         restauracion = 20
         self.energia_actual += restauracion
         print(f"{self.nombre} descansa y recupera {restauracion}")
 
-    def atacar (self, oponente):
+    def atacar (self, oponente): #FUNCION OBLIGATORIA EN CLASES
         pass

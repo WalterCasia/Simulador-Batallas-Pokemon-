@@ -7,25 +7,25 @@ class PokemonAgua(Pokemon):
         costo_ataque = 15
         dano_base = 15
 
-        if self.energia_actual < costo_ataque:
+        if self.energia_actual < costo_ataque: #CALCULA EL SI CUENTA CON ENERGIA NECESARIA
             print("No tienes suficiente EP")
             return
         
         self.energia_actual -= costo_ataque
         print(f"{self.nombre} usa un ataque de Agua!")
 
-        if isinstance(oponente, PokemonFuego):
+        if isinstance(oponente, PokemonFuego): #EL USO DE ISINSTANDE FUE EXPLICADO CON IA
              dano = dano_base * 2
              print("aplica el doble de daño")
         else:
             dano = dano_base * 1
             print("daño normal")
 
-        if oponente.en_defensa is True:
+        if oponente.en_defensa is True:#SI EL OPONENTE ESTA EN DEFENSA DIVIDE DANO EN 2
             dano = dano / 2
             oponente.en_defensa = False
 
-        oponente.hp_actual -= dano
+        oponente.hp_actual -= dano #RESTA EL DANO AL OPONENTE
         print(f"El oponente recibe {dano} puntos de daño")
 
 
@@ -90,10 +90,10 @@ class PokemonElectrico(Pokemon):
     def atacar(self, oponente):
         costo_ataque = 15
         dano_base = 15
-        probabilidad_paralisis = 0.20
+        probabilidad_paralisis = 0.20 #SE DEFINE EL 20% DE PROBABILIDAD
 
         if self.energia_actual < costo_ataque:
-            print("No tienes suficiente EP para atacar")
+            print("No tiene suficiente EP")
             return
         
         self.energia_actual -= costo_ataque
@@ -108,7 +108,7 @@ class PokemonElectrico(Pokemon):
 
         oponente.hp_actual -= dano
 
-        numero_random = random.random()
+        numero_random = random.random() #SE CONSULTA CON IA EL USO DE RANDOM GENERA UN NUEMRO DECIMAL ALEATORIO EN TRE 00.0 Y 1.0
         if numero_random < probabilidad_paralisis:
             oponente.esta_paralizado = True
             print(f"{oponente.nombre} ha sido paralizado")

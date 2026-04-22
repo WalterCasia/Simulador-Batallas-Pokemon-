@@ -1,10 +1,10 @@
 import random
 import pokedex
 from pokemon_clases import PokemonPlanta, PokemonFuego, PokemonAgua, PokemonElectrico
-from base import Pokemon
+from base import Pokemon  #SE UTILIZO IA PARA PODER SOLUCIONAR UN PRBLEMA DE IMPORTACION DE CLASES CCREANDO UN NUEVO ARCHIVO BASE
 
 #########################################################
-def crear_pokemon(numero_pokemon):
+def crear_pokemon(numero_pokemon):#SE EXTRAEN LOS DATOS DE LA POKEDEX Y SE INSTANCIA LA CLASE HIJA
     datos = pokedex.CATALOGO_POKEMON[numero_pokemon]
     tipo = datos["tipo"]
 
@@ -26,11 +26,11 @@ def elegir_pokemon(jugador):
             opcion = input(f"{jugador} Ingrese el pokemon que desea elegir: ")
             return crear_pokemon(opcion)
         elif jugador == "bot":
-            numero_random = random.randint(1, len(pokedex.CATALOGO_POKEMON))
+            numero_random = random.randint(1, len(pokedex.CATALOGO_POKEMON))#RANDINT SE UTILIZA IA PARA SER EXPLICADO 
             return crear_pokemon(str(numero_random))
 
 
-def pedir_accion(pokemon):
+def pedir_accion(pokemon):#RETORNA LA ACCION ELEGIDA DE PELEA
     print(f"TURNO DE {pokemon.nombre}")
     print(f"[HP {pokemon.hp_actual}/{pokemon.hp_maximo}] | [EP: {pokemon.energia_actual}/{pokemon.energia_maxima}]")
     print("1. Atacar (Costo: 15 EP)\n2. Defender (coato: 5 EP)\n3. Decansar (Restaurar: 20 EP)")
@@ -45,13 +45,13 @@ def pedir_accion(pokemon):
             print("Ingrese solo numeros del 1 al 3")
 
 def accion_bot(pokemon):
-    opcion = random.randint(1, 3)
+    opcion = random.randint(1, 3) #RETORNA CON UN NUM ALEATORIO LA OPCION DE COMPU
     print(f"\nTURNO DE {pokemon.nombre} (Computadora)")
     print(f"[HP: {pokemon.hp_actual}/{pokemon.hp_maximo}] | [EP: {pokemon.energia_actual}/{pokemon.energia_maxima}]")
     print(f"La computadora elige: {opcion}")
     return opcion
 
-def ejecutar_accion(accion, atacante, defensor):
+def ejecutar_accion(accion, atacante, defensor):#SE INSTANCIA LA ACCION DE QUIEN VIENE Y A AQUIEN VA 
     if accion == 1:
         atacante.atacar(defensor)
     elif accion == 2:
@@ -59,19 +59,19 @@ def ejecutar_accion(accion, atacante, defensor):
     elif accion == 3:
         atacante.descansar()
 
-def turno(pokemon, bot, oponente):
-    if pokemon.paralizado == True:
+def turno(pokemon, bot, oponente):#SE DEFINE EL TURNO EN SI UN SOLO TURNO
+    if pokemon.paralizado == True: 
         print(f"{pokemon.nombre} esta paralizado, pierde su turno")
         pokemon.paralizado = False
         return
-    if bot:
+    if bot: #SI ES BOT QUE LE GENERE ACCION QUE SE GENERE ALEATORIAMENTE
         accion = accion_bot(pokemon)
     else:
         accion = pedir_accion(pokemon)
     
     ejecutar_accion(accion,pokemon, oponente)
 
-def batalla(pokemon1, pokemon2, modo):
+def batalla(pokemon1, pokemon2, modo): #CICLO DE BATALLA
     print("!COMIENZA LA BATALLA!")
     print(f"{pokemon1.nombre} vs {pokemon2.nombre}")
 
@@ -114,7 +114,6 @@ while True:
 
     if opcion_modo_juego == 2:
         print("Bot eligiendo contrincante.")
-        #numero_random = random.randint(1, len(pokedex.CATALOGO_POKEMON))
         pokemon2 = elegir_pokemon("bot")
         print(f"El bot eligio a {pokemon2.nombre}\n")
         batalla(pokemon1, pokemon2, modo="PvE")
